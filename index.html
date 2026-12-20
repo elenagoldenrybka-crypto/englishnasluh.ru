@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elena English: рабочие листы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: brand strip, short intro with the two plans side by side, filter chips, grid of lesson cards; checkout opens as a sheet over the page */
+:root{
+  --bg:#f7f5fb; --surface:#ffffff; --fg:#1d1830; --muted:#615a78; --line:#e3ddef;
+  --lilac:#7c4ddb; --lilac-soft:#efe8fd; --blue:#1f5fd1; --red:#e0393e; --green:#1f9d55; --yellow:#ffd24a;
+  --shadow:0 1px 2px rgba(40,20,80,.06),0 6px 20px rgba(40,20,80,.07);
+  --display:"Rubik",system-ui,sans-serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141120; --surface:#1e1a2e; --fg:#f1edfa; --muted:#a79fbf; --line:#332c49;
+  --lilac:#a682f5; --lilac-soft:#2a2342; --blue:#6e9df0; --red:#f2676b; --green:#4cc782; --yellow:#ffd24a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141120; --surface:#1e1a2e; --fg:#f1edfa; --muted:#a79fbf; --line:#332c49;
+  --lilac:#a682f5; --lilac-soft:#2a2342; --blue:#6e9df0; --red:#f2676b; --green:#4cc782; --yellow:#ffd24a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.proto{background:var(--yellow);color:#2b2200;font-size:13px;text-align:center;padding-block:6px}
+header.top{padding-block:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.02em}
+.logo .e{background:var(--blue);color:#fff;padding:2px 8px;border-radius:6px;transform:rotate(-3deg)}
+.logo .n{background:var(--red);color:#fff;padding:2px 8px;border-radius:6px;transform:rotate(2deg)}
+.top nav{display:flex;gap:16px;font-size:14px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--lilac)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-block:24px 36px}
+.intro h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.intro h1 em{font-style:normal;color:var(--lilac)}
+.intro p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.plan.best{border:2px solid var(--lilac)}
+.plan .price{font-family:var(--display);font-weight:900;font-size:34px;line-height:1}
+.plan .price small{font-size:16px;font-weight:700}
+.plan h3{margin:0;font-family:var(--display);font-weight:700;font-size:17px}
+.plan ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.tag{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--lilac);color:#fff;border-radius:99px;padding:2px 9px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:8px 18px}
+.filters span{font-size:13px;color:var(--muted);margin-right:4px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding-bottom:48px}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.cover{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--line)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lvl{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-family:var(--display);font-weight:900;font-size:14px;padding:3px 10px;border-radius:8px}
+.lang{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{margin:0;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.2;text-wrap:balance}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.desc{font-size:14px;color:var(--muted);margin:0}
+.peek{display:flex;gap:8px;align-items:flex-end}
+.peek img{width:62px;border-radius:4px;border:1px solid var(--line);background:#fff}
+.peek button{font:inherit;font-size:13px;background:none;border:0;color:var(--lilac);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.watch{display:flex;gap:10px;font-size:13px;flex-wrap:wrap}
+.watch a{color:var(--blue);text-decoration:none}
+.watch a:hover{text-decoration:underline}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.btn{font:inherit;font-weight:600;font-size:14px;line-height:1.2;border-radius:10px;padding:10px 8px;cursor:pointer;border:2px solid var(--lilac);text-align:center}
+.btn b{display:block;font-family:var(--display);font-size:18px;font-weight:900}
+.btn.one{background:var(--surface);color:var(--lilac)}
+.btn.two{background:var(--lilac);color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.soon{font-size:13px;background:var(--lilac-soft);color:var(--lilac);border-radius:8px;padding:8px 10px}
+section.how{padding-block:8px 56px}
+section.how h2{font-family:var(--display);font-weight:900;font-size:26px;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.steps strong{display:block;font-family:var(--display);margin-bottom:4px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--muted)}
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(15,10,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.sheet{background:var(--surface);color:var(--fg);border-radius:18px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px}
+.sheet h3{font-family:var(--display);font-size:22px;margin:0 0 4px}
+.sheet .sum{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px;margin:14px 0}
+.sheet .sum img{width:110px;border-radius:8px}
+.sheet .total{font-family:var(--display);font-weight:900;font-size:26px;margin-left:auto;white-space:nowrap}
+.sheet label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.sheet input{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.sheet .row{display:flex;gap:10px;margin-top:16px}
+.sheet .row .btn{flex:1}
+.sheet .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.sheet .ok{background:var(--lilac-soft);border-radius:12px;padding:14px;font-size:14px}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pages img{width:100%;border-radius:6px;border:1px solid var(--line);background:#fff}
+@media (max-width:820px){.intro{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:420px){.plans{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
+</style>
+
+</head>
+<body>
+<div class="proto">Прототип. Оплата пока не подключена, кнопки показывают, как будет выглядеть покупка.</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-label="Elena English"><span class="e">ELENA</span><span class="n">ENGLISH</span></div>
+    <nav>
+      <a href="#katalog">Каталог</a>
+      <a href="#kak">Как купить</a>
+      <a href="https://t.me/elena_english5" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h1>Рабочие листы к&nbsp;урокам <em>по&nbsp;мультфильмам</em></h1>
+      <p>К каждому видео канала «Elena English» есть рабочий лист в PDF: слова с картинками, задания на понимание, грамматика уровня и ответы. Смотрите урок бесплатно, а лист скачайте и распечатайте.</p>
+      <p>Нужно смотреть без интернета или на уроке с учеником? Возьмите лист вместе с файлом видео.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Рабочий лист</h3>
+        <div class="price">100 <small>₽</small></div>
+        <ul><li>PDF, 7–8 страниц</li><li>Задания и ответы</li><li>Таймкоды к видео</li></ul>
+      </div>
+      <div class="plan best">
+        <span class="tag">Выгоднее</span>
+        <h3>Лист + видео</h3>
+        <div class="price">300 <small>₽</small></div>
+        <ul><li>Тот же PDF</li><li>Файл урока MP4 для скачивания</li><li>Смотрите без рекламы и интернета</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" id="katalog" role="group" aria-label="Фильтр по языку">
+    <span>Язык:</span>
+    <button class="chip" id="f-all" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" id="f-en" data-f="en" aria-pressed="false">Английский</button>
+    <button class="chip" id="f-de" data-f="de" aria-pressed="false">Немецкий</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="how" id="kak">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div><strong>Выберите урок</strong><p>Посмотрите видео бесплатно на YouTube, Rutube или VK и решите, нужен ли вам лист.</p></div>
+      <div><strong>Оплатите картой или СБП</strong><p>Покупка проходит в нашем Telegram-боте, оплата через ЮKassa картой или СБП. Чек придёт на почту.</p></div>
+      <div><strong>Скачайте файлы</strong><p>Сразу после оплаты бот пришлёт PDF, а в тарифе за 300 ₽ ещё и ссылку на видео.</p></div>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <span>© Elena English, английский и немецкий по мультфильмам · <a href="rekvizity.html">Реквизиты и оферта</a></span>
+  <span><a href="https://www.youtube.com/@Elena_english5" target="_blank" rel="noopener">YouTube</a> · <a href="https://rutube.ru/channel/14549036/" target="_blank" rel="noopener">Rutube</a> · <a href="https://vkvideo.ru/@english_na_sluh" target="_blank" rel="noopener">VK Видео</a> · <a href="https://t.me/elena_english5" target="_blank" rel="noopener">Telegram</a></span>
+</div></footer>
+
+<div class="overlay" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const LESSONS=[
+ {id:"mk_a0",lang:"en",lvl:"A0",title:"Муравей и Кузнечик",desc:"Первый мультфильм с нуля: to be, I + глагол, I can. Задания «кто это сказал» с портретами героев.",min:"10:49",pages:7,video:true,
+  links:{YouTube:"https://youtu.be/xEiDDNyBeis",Rutube:"https://rutube.ru/video/38f636a92060e015c51a2632cc189b9a/",VK:"https://vkvideo.ru/video-242144562_456239020"}},
+ {id:"repka_a0",lang:"en",lvl:"A0",title:"Репка",desc:"Знакомая сказка на английском: семья, животные, простые глаголы и цепочка «тянут-потянут».",min:"11:09",pages:7,video:true,
+  links:{YouTube:"https://youtu.be/abcJtOwFEFw",Rutube:"https://rutube.ru/video/9a5d419319c3e0d0d9502d15b30980a2/",VK:"https://vkvideo.ru/video-242144562_456239024"}},
+ {id:"moana_en",lang:"en",lvl:"A2–B1",title:"Моана",desc:"Короткие сцены из мультфильма с разбором фраз. Задания на понимание на слух и грамматику уровня.",min:"11:17",pages:7,video:true,
+  links:{YouTube:"https://youtu.be/uBhf37KSKtg",Rutube:"https://rutube.ru/video/81d15c090df11d0aaef1285cce547b68/",VK:"https://vkvideo.ru/video-242144562_456239022"}},
+ {id:"alisa_a2",lang:"en",lvl:"A2",title:"Алиса в Стране чудес",desc:"Рассказ от лица диктора: прошедшее время, описание событий, слова про чудеса и превращения.",min:"14:15",pages:7,video:true,
+  links:{YouTube:"https://youtu.be/lHQ-yxSuVIQ",Rutube:"https://rutube.ru/video/c2d7978dbd60655eaf3cf2e4c3908a2f/",VK:"https://vkvideo.ru/video-242144562_456239026"}},
+ {id:"bublik_b1",lang:"en",lvl:"B1",title:"Бублик, неуклюжий пёс",desc:"Bublik the Clumsy Dog: история для уровня B1 с лексикой, вопросами и письменным заданием.",min:"14:16",pages:8,video:true,
+  links:{YouTube:"https://youtu.be/ZwkjtJNN8NY",Rutube:"https://rutube.ru/video/285ca456a2813c6d2c4e2c875e461058/",VK:"https://vkvideo.ru/video-242144562_456239017"}},
+ {id:"glagoly50",lang:"en",lvl:"A0–A1",title:"50 глаголов из мультфильмов",desc:"Английский фоном: 50 глаголов и фраз из наших мультфильмов. Рабочий лист готовится.",min:"18:36",pages:0,video:true,soon:true,links:{}},
+ {id:"mk_de",lang:"de",lvl:"A0",title:"Муравей и Кузнечик (немецкий)",desc:"Тот же мультфильм на немецком: sein (bin, ist, sind), ich + Verb, ich kann.",min:"11:19",pages:7,video:true,
+  links:{Rutube:"https://rutube.ru/video/2c15ee3a42f5815321ed9d1320313ae8/"}},
+ {id:"moana_de",lang:"de",lvl:"A2–B1",title:"Моана (немецкий)",desc:"Сцены из «Моаны» на немецком: es gibt / es gab, müssen и können.",min:"11:40",pages:7,video:true,links:{}}
+];
+const PRICE={one:100,two:300};
+/* Продамус: адрес платёжной формы Елены, например https://elena-english.payform.ru (пусто = демо-режим) */
+/* Бот продаж в Telegram (оплата ЮKassa). Пусто = демо-режим. Пример: 'ElenaEnglishShopBot' */
+const SHOP_BOT='';
+const botUrl=(l,plan)=>`https://t.me/${SHOP_BOT}?start=buy_${l.id}_${plan}`;
+const grid=document.getElementById('grid'),ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
+let filter='all';
+try{filter=localStorage.getItem('ee_filter')||'all'}catch(e){}
+function card(l){
+  const links=Object.entries(l.links).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">▶ ${k}</a>`).join('');
+  const peek=l.soon?'':`<div class="peek"><img src="img/${l.id}_p-1.jpg" alt="Обложка рабочего листа"><img src="img/${l.id}_p-2.jpg" alt="Страница со словами"><button data-peek="${l.id}">Посмотреть страницы</button></div>`;
+  const buy=l.soon?`<div class="soon">Рабочий лист к этому видео скоро появится.</div>`:
+   `<div class="buy"><button class="btn one" data-buy="${l.id}" data-plan="one">Лист<b>100 ₽</b></button><button class="btn two" data-buy="${l.id}" data-plan="two">Лист + видео<b>300 ₽</b></button></div>`;
+  return `<article class="card" data-lang="${l.lang}">
+   <div class="cover"><img src="img/${l.id}.jpg" alt="${l.title}" loading="lazy"><span class="lvl">${l.lvl}</span><span class="lang">${l.lang==='de'?'🇩🇪 Немецкий':'🇬🇧 Английский'}</span></div>
+   <div class="body"><h2>${l.title}</h2>
+    <div class="meta"><span>Видео ${l.min}</span>${l.pages?`<span>PDF, ${l.pages} стр.</span>`:''}</div>
+    <p class="desc">${l.desc}</p>${peek}
+    ${links?`<div class="watch">Смотреть бесплатно: ${links}</div>`:''}
+    ${buy}</div></article>`;
+}
+function render(){
+  grid.innerHTML=LESSONS.filter(l=>filter==='all'||l.lang===filter).map(card).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filter));
+}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;try{localStorage.setItem('ee_filter',filter)}catch(e){}render()});
+function open(html){sheet.innerHTML=html;ov.hidden=false;const f=sheet.querySelector('input,button');f&&f.focus()}
+function close(){ov.hidden=true}
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.dataset.close!==undefined)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-buy]'),p=e.target.closest('[data-peek]');
+  if(p){const l=LESSONS.find(x=>x.id===p.dataset.peek);
+    open(`<h3>${l.title}</h3><p class="note">Первые страницы рабочего листа. Полный PDF: ${l.pages} страниц.</p><div class="pages"><img src="img/${l.id}_p-1.jpg" alt=""><img src="img/${l.id}_p-2.jpg" alt=""></div><div class="row"><button class="btn one" data-close>Закрыть</button></div>`);return}
+  if(!b)return;
+  const l=LESSONS.find(x=>x.id===b.dataset.buy),plan=b.dataset.plan;
+  const go=SHOP_BOT?`<a class="btn two" href="${botUrl(l,plan)}" target="_blank" rel="noopener">Купить в Telegram за ${PRICE[plan]} ₽</a>`:`<button class="btn two" data-close>Оплата скоро заработает</button>`;
+  open(`<h3>Оформление заказа</h3><div class="sum"><img src="img/${l.id}.jpg" alt=""><div><strong>${l.title}</strong><br><span class="note">${plan==='one'?'Рабочий лист (PDF)':'Рабочий лист (PDF) + видео (MP4)'}</span></div><div class="total">${PRICE[plan]} ₽</div></div>
+   <p class="note">Покупка проходит в нашем Telegram-боте: откроется бот, нажмите «Оплатить» и оплатите на странице ЮKassa картой или через СБП. Файлы бот пришлёт в течение минуты после оплаты.</p>
+   <div class="row"><button type="button" class="btn one" data-close>Отмена</button>${go}</div>`);
+});
+render();
+</script>
+
+</body>
+</html>
